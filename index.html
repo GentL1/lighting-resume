@@ -3,18 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="resume-version" content="v1.3.1">
+  <meta name="resume-version" content="v1.4.0">
   <meta name="description" content="林冠廷的燈光設計履歷與作品集。收錄現場演出燈光設計、編程、燈光系統與 Depence 預視作品。">
   <title>林冠廷｜燈光設計履歷與作品集</title>
   <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/gallery.js" defer></script>
+  <script src="assets/photo-galleries.js" defer></script>
   <script src="assets/inline-videos.js" defer></script>
-<style>.video-card { min-width: 0; }
+<style>.photo-rotation { position: relative; min-width: 0; }
+.photo-rotation .project-image,
+.photo-rotation .profile-photo,
+.photo-rotation .gallery-label,
+#gallery { border: 0; }
+.photo-rotation .profile-photo {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.photo-rotation-toggle {
+  position: absolute;
+  inset: auto auto .65rem .65rem;
+  padding: .28rem .7rem;
+  border: 0;
+  background: #131211ed;
+  color: var(--ink);
+  font-size: .8rem;
+  cursor: pointer;
+}
+.photo-rotation-toggle:hover { background: var(--accent); color: var(--background); }
+@media print { .photo-rotation { display: none; } }
+
+.video-card,
+.video-card > .inline-video { min-width: 0; max-width: 100%; }
 .video-card > .video-tile { width: 100%; }
 .video-card > .video-tile[hidden] { display: none; }
 .video-card .video-still {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   aspect-ratio: 2.58;
   min-height: 202px;
+  overflow: hidden;
 }
 .video-pair .video-card .video-still { aspect-ratio: 2.1; }
 .video-card .video-still img,
@@ -35,7 +62,9 @@
 }
 .inline-video-footer .video-name {
   flex: 1 1 auto;
+  min-width: 0;
   padding: 0;
+  overflow-wrap: anywhere;
 }
 .inline-video-footer .video-stop {
   background: transparent;
@@ -49,7 +78,7 @@
   font-size: .82rem;
 }
 .inline-video-footer .youtube-link { margin: 0; }
-@media (max-width: 62rem) {
+@media (max-width: 68rem) {
   .personal-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 31rem) {
@@ -92,20 +121,20 @@
       </div>
       <div class="project-grid">
         <article class="project project-featured" id="depence">
-          <a class="project-image gallery-link" href="assets/images/depence-03.webp" data-gallery="depence" aria-label="瀏覽個人燈光預視相簿">
+          <div class="photo-rotation" data-photo-rotation="個人燈光預視"><a class="project-image gallery-link" href="assets/images/depence-03.webp" data-gallery="depence" aria-label="瀏覽個人燈光預視相簿">
             <img src="assets/images/depence-03.webp" loading="lazy" alt="黃色光束沿延伸舞台交錯的 Depence 預視畫面" width="1800" height="949">
             <span class="gallery-label">相簿 <span aria-hidden="true">↗</span></span>
-          </a>
+          </a><button class="photo-rotation-toggle" type="button" hidden>暫停</button></div>
           <div class="project-info">
             <p class="category">Depence</p>
             <h3>個人燈光預視</h3>
           </div>
         </article>
         <article class="project" id="shopee">
-          <a class="project-image gallery-link" href="assets/images/shopee-02.webp" data-gallery="shopee" aria-label="瀏覽 2026 蝦皮尾牙相簿">
+          <div class="photo-rotation" data-photo-rotation=" 2026 蝦皮尾牙"><a class="project-image gallery-link" href="assets/images/shopee-02.webp" data-gallery="shopee" aria-label="瀏覽 2026 蝦皮尾牙相簿">
             <img src="assets/images/shopee-02.webp" loading="lazy" alt="青綠色舞台燈光與交錯光束下的樂團演出" width="1800" height="1200">
             <span class="gallery-label">相簿 <span aria-hidden="true">↗</span></span>
-          </a>
+          </a><button class="photo-rotation-toggle" type="button" hidden>暫停</button></div>
           <div class="project-info">
             <p class="category">企業活動</p>
             <h3>2026 蝦皮尾牙</h3>
@@ -114,10 +143,10 @@
           </div>
         </article>
         <article class="project" id="ntnu">
-          <a class="project-image gallery-link" href="assets/images/ntnu-02.webp" data-gallery="ntnu" aria-label="瀏覽師大 115 級體育表演會相簿">
+          <div class="photo-rotation" data-photo-rotation="師大 115 級體育表演會"><a class="project-image gallery-link" href="assets/images/ntnu-02.webp" data-gallery="ntnu" aria-label="瀏覽師大 115 級體育表演會相簿">
             <img src="assets/images/ntnu-02.webp" loading="lazy" alt="藍綠色燈光下，兩組舞者在舞台上交鋒" width="1800" height="1200">
             <span class="gallery-label">相簿 <span aria-hidden="true">↗</span></span>
-          </a>
+          </a><button class="photo-rotation-toggle" type="button" hidden>暫停</button></div>
           <div class="project-info">
             <p class="category">綜合舞台演出</p>
             <h3>國立臺灣師範大學 115 級體育表演會《High Five 就現在》</h3>
@@ -130,10 +159,10 @@
       <section class="collaboration" aria-labelledby="collaboration-title">
         <h3 id="collaboration-title">技術協作</h3>
         <article class="tour-credit" id="eric">
-          <a class="project-image gallery-link" href="assets/images/eric-04.webp" data-gallery="eric" aria-label="瀏覽巫啟賢演唱會臺北站相簿">
+          <div class="photo-rotation" data-photo-rotation="巫啟賢演唱會臺北站"><a class="project-image gallery-link" href="assets/images/eric-04.webp" data-gallery="eric" aria-label="瀏覽巫啟賢演唱會臺北站相簿">
             <img src="assets/images/eric-04.webp" loading="lazy" alt="金色光束與舞台中央的白色追光" width="1800" height="1200">
             <span class="gallery-label">相簿 <span aria-hidden="true">↗</span></span>
-          </a>
+          </a><button class="photo-rotation-toggle" type="button" hidden>暫停</button></div>
           <div class="project-info">
             <p class="category">巡演｜臺北流行音樂中心</p>
             <h4>巫啟賢《紅塵來去夢太傻 2.0》2026 世界巡迴演唱會 臺北站</h4>
@@ -218,7 +247,7 @@
           <h2 id="resume-title">履歷</h2>
         </div>
         <section class="profile" aria-labelledby="profile-title">
-          <img class="profile-photo" src="assets/images/control-02.webp" width="1800" height="1200" alt="林冠廷在控台操作燈光，右側螢幕顯示舞台監看畫面" loading="lazy">
+          <div class="photo-rotation" data-photo-rotation="履歷照片"><img class="profile-photo" src="assets/images/profile-55.webp" width="1600" height="1067" alt="林冠廷在控台操作燈光，背景有磚牆與現場設備" loading="lazy" data-next-src="assets/images/profile-59.webp" data-next-alt="林冠廷戴眼鏡專注操作燈光控台"><button class="photo-rotation-toggle" type="button" hidden>暫停</button></div>
           <div class="profile-copy">
             <h3 id="profile-title">個人簡介</h3>
             <p>我希望能成為透過燈光打動人心，也能讓製作團隊放心託付的燈光設計師。對我而言，燈光不只是照明，更是演出的第二種語言。透過光塑造空間、引導節奏、延伸情感，讓表演者與觀眾沉浸其中，是我投入這個產業的初衷。</p>
