@@ -3,13 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="resume-version" content="v1.2.1">
+  <meta name="resume-version" content="v1.3.0">
   <meta name="description" content="林冠廷的燈光設計履歷與作品集。收錄現場演出燈光設計、編程、燈光系統與 Depence 預視作品。">
   <title>林冠廷｜燈光設計履歷與作品集</title>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/gallery.js" defer></script>
-  <script src="assets/videos.js" defer></script>
-</head>
+  <script src="assets/inline-videos.js" defer></script>
+<style>.video-card { min-width: 0; }
+.video-card > .video-tile { width: 100%; }
+.video-card > .video-tile[hidden] { display: none; }
+.video-card .video-still {
+  aspect-ratio: 2.58;
+  min-height: 200px;
+}
+.video-pair .video-card .video-still { aspect-ratio: 2.1; }
+.video-card .video-still img,
+.video-card .youtube-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-card .video-still img { object-fit: contain; }
+.inline-video-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem .8rem;
+  padding-top: .45rem;
+}
+.inline-video-footer .video-name {
+  flex: 1 1 auto;
+  padding: 0;
+}
+.inline-video-footer .video-stop {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: .15rem .45rem;
+  cursor: pointer;
+}
+.inline-video-footer .video-stop,
+.inline-video-footer .youtube-link {
+  font-size: .82rem;
+}
+.inline-video-footer .youtube-link { margin: 0; }
+@media (max-width: 62rem) {
+  .personal-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 31rem) {
+  .video-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style></head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="site-header">
@@ -107,61 +153,61 @@
         <section class="video-pair" aria-labelledby="song-831">
           <h4 id="song-831">八三夭《你壞壞 我愛愛》</h4>
           <div class="video-grid">
-            <button class="video-tile" type="button" data-video="shopee831" aria-describedby="song-831" aria-haspopup="dialog" disabled data-youtube-id="yhjibTmM1Z8">
+            <div class="video-card"><button class="video-tile" type="button" data-video="shopee831" aria-describedby="song-831" disabled data-youtube-id="yhjibTmM1Z8">
               <span class="video-still">
                 <img src="assets/posters/shopee831.jpg" loading="lazy" alt="">
                 <span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:01</span>
               </span>
               <span class="video-name">燈光預視</span>
-            </button>
-            <button class="video-tile" type="button" data-video="shopee831live" aria-describedby="song-831" aria-haspopup="dialog" disabled data-youtube-id="wH75gP1vRzY">
+            </button></div>
+            <div class="video-card"><button class="video-tile" type="button" data-video="shopee831live" aria-describedby="song-831" disabled data-youtube-id="wH75gP1vRzY">
               <span class="video-still">
                 <img src="assets/posters/shopee831live.jpg" loading="lazy" alt="">
                 <span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:16</span>
               </span>
               <span class="video-name">現場演出</span>
-            </button>
+            </button></div>
           </div>
         </section>
         <section class="video-pair" aria-labelledby="song-accusefive">
           <h4 id="song-accusefive">告五人《愛人錯過》</h4>
           <div class="video-grid">
-            <button class="video-tile" type="button" data-video="shopeeaccusefive" aria-describedby="song-accusefive" aria-haspopup="dialog" disabled data-youtube-id="MSSoZklj_lo">
+            <div class="video-card"><button class="video-tile" type="button" data-video="shopeeaccusefive" aria-describedby="song-accusefive" disabled data-youtube-id="MSSoZklj_lo">
               <span class="video-still">
                 <img src="assets/posters/shopeeaccusefive.jpg" loading="lazy" alt="">
                 <span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:01</span>
               </span>
               <span class="video-name">燈光預視</span>
-            </button>
-            <button class="video-tile" type="button" data-video="shopeeaccusefivelive" aria-describedby="song-accusefive" aria-haspopup="dialog" disabled data-youtube-id="AxFddmneC3c">
+            </button></div>
+            <div class="video-card"><button class="video-tile" type="button" data-video="shopeeaccusefivelive" aria-describedby="song-accusefive" disabled data-youtube-id="AxFddmneC3c">
               <span class="video-still">
                 <img src="assets/posters/shopeeaccusefivelive.jpg" loading="lazy" alt="">
                 <span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:05</span>
               </span>
               <span class="video-name">現場演出</span>
-            </button>
+            </button></div>
           </div>
         </section>
       </section>
       <section class="video-group" aria-labelledby="personal-videos">
         <h3 id="personal-videos">個人燈光模擬</h3>
         <div class="video-grid personal-videos">
-          <button class="video-tile" type="button" data-video="ateez" aria-haspopup="dialog" disabled data-youtube-id="uxYVUogLSNw">
+          <div class="video-card"><button class="video-tile" type="button" data-video="ateez" disabled data-youtube-id="uxYVUogLSNw">
             <span class="video-still"><img src="assets/posters/ateez.jpg" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">0:53</span></span>
             <span class="video-name">ATEEZ《BAD》</span>
-          </button>
-          <button class="video-tile" type="button" data-video="babymonster" aria-haspopup="dialog" disabled data-youtube-id="ishQDkYSyy8">
+          </button></div>
+          <div class="video-card"><button class="video-tile" type="button" data-video="babymonster" disabled data-youtube-id="ishQDkYSyy8">
             <span class="video-still"><img src="assets/posters/babymonster.jpg" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:00</span></span>
             <span class="video-name">BABYMONSTER《Choom》</span>
-          </button>
-          <button class="video-tile" type="button" data-video="bigbang" aria-haspopup="dialog" disabled data-youtube-id="JyG14_xFVzE">
+          </button></div>
+          <div class="video-card"><button class="video-tile" type="button" data-video="bigbang" disabled data-youtube-id="JyG14_xFVzE">
             <span class="video-still"><img src="assets/posters/bigbang.jpg" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">0:45</span></span>
             <span class="video-name">BIGBANG《Biig》</span>
-          </button>
-          <button class="video-tile" type="button" data-video="seori" aria-haspopup="dialog" disabled data-youtube-id="ZAu7EraW5t4">
+          </button></div>
+          <div class="video-card"><button class="video-tile" type="button" data-video="seori" disabled data-youtube-id="ZAu7EraW5t4">
             <span class="video-still"><img src="assets/posters/seori.jpg" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:01</span></span>
             <span class="video-name">Seori《My Gravity》</span>
-          </button>
+          </button></div>
         </div>
       </section>
     </section>
@@ -259,13 +305,16 @@
       </div>
     </div>
   </dialog>
-  <dialog id="video-player" class="gallery video-dialog" aria-labelledby="video-title">
-    <div class="gallery-panel">
-      <div class="gallery-header">
-        <h2 id="video-title"></h2>
-        <form method="dialog"><button type="submit" class="icon-button" aria-label="關閉影片" autofocus>×</button></form>
-      </div>
-      <iframe class="youtube-player" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="text-link youtube-link" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
-  </dialog>
-</body>
+  <template id="inline-video-player">
+  <div class="inline-video">
+    <div class="video-still">
+      <iframe class="youtube-player" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="inline-video-footer">
+      <span class="video-name"></span>
+      <button class="video-stop" type="button">停止播放</button>
+      <a class="text-link youtube-link" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+    </div>
+  </div>
+</template></body>
 </html>
