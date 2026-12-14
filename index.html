@@ -25,7 +25,7 @@
   border: 0;
   background: #131211ed;
   color: var(--ink);
-  font-size: .8rem;
+  font-size: calc(.8rem * var(--type-scale));
   cursor: pointer;
 }
 .photo-rotation-toggle:hover { background: var(--accent); color: var(--background); }
@@ -75,7 +75,7 @@
 }
 .inline-video-footer .video-stop,
 .inline-video-footer .youtube-link {
-  font-size: .82rem;
+  font-size: calc(.82rem * var(--type-scale));
 }
 .inline-video-footer .youtube-link { margin: 0; }
 @media (max-width: 68rem) {
