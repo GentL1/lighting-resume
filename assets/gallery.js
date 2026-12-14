@@ -27,12 +27,11 @@ const albums = {
     ],
   },
   depence: {
-    title: "個人燈光預視",
+    title: "個人燈光模擬",
     photos: [
-      [3, "黃色光束沿延伸舞台交錯的預視畫面"],
-      [4, "暖白色光束沿舞台分層鋪開，前景是觀眾剪影"],
-      [1, "紅色舞台與白色燈光的正面預視"],
-      [2, "金色燈光與交叉光束的正面預視"],
+      [3, "黃色光束沿延伸舞台交錯的模擬畫面"],
+      [1, "紅色舞台與白色燈光的正面模擬"],
+      [2, "金色燈光與交叉光束的正面模擬"],
     ],
   },
 };
@@ -42,23 +41,88 @@ const embeddedPhotos = {};
 
 const gallery = document.querySelector("#gallery");
 const title = gallery.querySelector("#gallery-title");
-const photo = gallery.querySelector(".gallery-photo");
+let photo = gallery.querySelector(".gallery-photo");
+const photoFrame = document.createElement("div");
+photoFrame.className = "gallery-photo-frame";
+photo.before(photoFrame);
+photoFrame.append(photo);
 const count = gallery.querySelector(".gallery-count");
 const thumbnails = gallery.querySelector(".gallery-thumbs");
 let activePhotos = [];
 let current = 0;
+let requested = 0;
+let requestId = 0;
+let fadingPhoto;
+const galleryMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-function showPhoto(index) {
-  current = (index + activePhotos.length) % activePhotos.length;
-  const { path, description } = activePhotos[current];
-  photo.src = path;
-  photo.alt = description;
-  count.textContent = `${current + 1} / ${activePhotos.length}`;
+function removeFadingPhoto() {
+  fadingPhoto?.remove();
+  fadingPhoto = undefined;
+}
+
+function markCurrent(index) {
+  current = index;
+  count.textContent = String(current + 1) + " / " + activePhotos.length;
 
   for (const [position, thumbnail] of Array.from(thumbnails.children).entries()) {
     thumbnail.setAttribute("aria-pressed", String(position === current));
   }
 }
+
+async function showPhoto(index) {
+  const next = (index + activePhotos.length) % activePhotos.length;
+  const { path, description } = activePhotos[next];
+  const request = ++requestId;
+  requested = next;
+
+  if (!gallery.open) {
+    removeFadingPhoto();
+    photo.src = path;
+    photo.alt = description;
+    markCurrent(next);
+    return;
+  }
+  if (next === current) return;
+
+  const incoming = new Image();
+  incoming.className = "gallery-photo";
+  incoming.alt = description;
+  incoming.src = path;
+  try {
+    await incoming.decode();
+  } catch {
+    if (request === requestId) requested = current;
+    return;
+  }
+  if (!gallery.open || request !== requestId) return;
+
+  removeFadingPhoto();
+  const outgoing = photo;
+  outgoing.replaceWith(incoming);
+  photo = incoming;
+  markCurrent(next);
+
+  if (galleryMotion.matches || typeof outgoing.animate !== "function") return;
+  outgoing.classList.add("gallery-photo-outgoing");
+  outgoing.setAttribute("aria-hidden", "true");
+  photoFrame.append(outgoing);
+  fadingPhoto = outgoing;
+  const fade = outgoing.animate([{ opacity: 1 }, { opacity: 0 }], {
+    duration: 300,
+    easing: "ease-in-out",
+  });
+  fade.onfinish = () => {
+    if (fadingPhoto === outgoing) removeFadingPhoto();
+  };
+}
+
+gallery.addEventListener("close", () => {
+  requestId += 1;
+  removeFadingPhoto();
+});
+galleryMotion.addEventListener("change", () => {
+  if (galleryMotion.matches) removeFadingPhoto();
+});
 
 for (const link of document.querySelectorAll("[data-gallery]")) {
   link.addEventListener("click", (event) => {
@@ -96,13 +160,13 @@ for (const link of document.querySelectorAll("[data-gallery]")) {
   });
 }
 
-gallery.querySelector(".gallery-prev").addEventListener("click", () => showPhoto(current - 1));
-gallery.querySelector(".gallery-next").addEventListener("click", () => showPhoto(current + 1));
+gallery.querySelector(".gallery-prev").addEventListener("click", () => showPhoto(requested - 1));
+gallery.querySelector(".gallery-next").addEventListener("click", () => showPhoto(requested + 1));
 
 gallery.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
-    showPhoto(current + (event.key === "ArrowLeft" ? -1 : 1));
+    showPhoto(requested + (event.key === "ArrowLeft" ? -1 : 1));
   }
 });
 

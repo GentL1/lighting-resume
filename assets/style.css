@@ -365,6 +365,8 @@ body:has(.gallery[open]) { overflow: hidden; }
 
 .gallery-header { margin-bottom: .75rem; }
 .gallery-header h2 { font-size: calc(clamp(.98rem, 2.8vw, 1.35rem) * var(--type-scale)); line-height: 1.4; }
+.gallery-photo-frame { position: relative; }
+.gallery-photo-outgoing { position: absolute; inset: 0; pointer-events: none; }
 .gallery-photo { width: 100%; height: clamp(9rem, 59svh, 36rem); object-fit: contain; background: #080706; }
 .gallery-count { padding-block: .4rem; color: var(--muted); font: calc(.9rem * var(--type-scale))/1.5 var(--latin); text-align: center; }
 .video-dialog video { display: block; width: 100%; max-height: 68svh; background: #080706; object-fit: contain; }
