@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="resume-version" content="v1.4.1">
+  <meta name="resume-version" content="v1.5.0">
   <meta name="description" content="林冠廷的燈光設計履歷與作品集。收錄現場演出燈光設計、編程、燈光系統與 Depence 模擬作品。">
   <title>林冠廷｜燈光設計履歷與作品集</title>
-  <link rel="stylesheet" href="assets/style.css?v=v1.4.1">
-  <script src="assets/photo-galleries.js?v=v1.4.1" defer></script>
-  <script src="assets/inline-videos.js?v=v1.4.1" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=v1.5.0">
+  <script src="assets/photo-galleries.js?v=v1.5.0" defer></script>
+  <script src="assets/inline-videos.js?v=v1.5.0" defer></script>
 <style>.photo-rotation { position: relative; min-width: 0; }
 .photo-rotation .project-image,
 .photo-rotation .profile-photo,
@@ -36,24 +36,14 @@
 .video-card > .inline-video { min-width: 0; max-width: 100%; }
 .video-card > .video-tile { width: 100%; }
 .video-card > .video-tile[hidden] { display: none; }
-.video-card .video-still {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  aspect-ratio: 2.58;
-  min-height: 202px;
-  overflow: hidden;
-}
-.video-pair .video-card .video-still { aspect-ratio: 2.1; }
-.video-card .video-still img,
 .video-card .youtube-player {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 200px;
   border: 0;
 }
-.video-card .video-still img { object-fit: contain; }
 .inline-video-footer {
   display: flex;
   flex-wrap: wrap;
@@ -79,10 +69,7 @@
   font-size: calc(.82rem * var(--type-scale));
 }
 .inline-video-footer .youtube-link { margin: 0; }
-@media (max-width: 68rem) {
-  .personal-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 31rem) {
+@media (max-width: 46rem) {
   .video-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style></head>
@@ -185,14 +172,14 @@
           <div class="video-grid">
             <div class="video-card"><button class="video-tile" type="button" data-video="shopee831" aria-describedby="song-831" disabled data-youtube-id="yhjibTmM1Z8">
               <span class="video-still">
-                <img src="assets/posters/shopee831.jpg" loading="lazy" alt="">
+                <img src="assets/posters/shopee831.jpg" width="800" height="303" loading="lazy" alt="">
                 <span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:01</span>
               </span>
               <span class="video-name">燈光模擬</span>
             </button></div>
             <div class="video-card"><button class="video-tile" type="button" data-video="shopee831live" aria-describedby="song-831" disabled data-youtube-id="wH75gP1vRzY">
               <span class="video-still">
-                <img src="assets/posters/shopee831live.jpg" loading="lazy" alt="">
+                <img src="assets/posters/shopee831live.jpg" width="800" height="430" loading="lazy" alt="">
                 <span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:16</span>
               </span>
               <span class="video-name">現場演出</span>
@@ -204,14 +191,14 @@
           <div class="video-grid">
             <div class="video-card"><button class="video-tile" type="button" data-video="shopeeaccusefive" aria-describedby="song-accusefive" disabled data-youtube-id="MSSoZklj_lo">
               <span class="video-still">
-                <img src="assets/posters/shopeeaccusefive.jpg" loading="lazy" alt="">
+                <img src="assets/posters/shopeeaccusefive.jpg" width="800" height="303" loading="lazy" alt="">
                 <span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:01</span>
               </span>
               <span class="video-name">燈光模擬</span>
             </button></div>
             <div class="video-card"><button class="video-tile" type="button" data-video="shopeeaccusefivelive" aria-describedby="song-accusefive" disabled data-youtube-id="AxFddmneC3c">
               <span class="video-still">
-                <img src="assets/posters/shopeeaccusefivelive.jpg" loading="lazy" alt="">
+                <img src="assets/posters/shopeeaccusefivelive.jpg" width="800" height="430" loading="lazy" alt="">
                 <span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:05</span>
               </span>
               <span class="video-name">現場演出</span>
@@ -223,19 +210,19 @@
         <h3 id="personal-videos">個人燈光模擬</h3>
         <div class="video-grid personal-videos">
           <div class="video-card"><button class="video-tile" type="button" data-video="ateez" disabled data-youtube-id="uxYVUogLSNw">
-            <span class="video-still"><img src="assets/posters/ateez.jpg" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">0:53</span></span>
+            <span class="video-still"><img src="assets/posters/ateez.jpg" width="800" height="310" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">0:53</span></span>
             <span class="video-name">ATEEZ《BAD》</span>
           </button></div>
           <div class="video-card"><button class="video-tile" type="button" data-video="babymonster" disabled data-youtube-id="ishQDkYSyy8">
-            <span class="video-still"><img src="assets/posters/babymonster.jpg" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:00</span></span>
+            <span class="video-still"><img src="assets/posters/babymonster.jpg" width="800" height="303" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:00</span></span>
             <span class="video-name">BABYMONSTER《Choom》</span>
           </button></div>
           <div class="video-card"><button class="video-tile" type="button" data-video="bigbang" disabled data-youtube-id="JyG14_xFVzE">
-            <span class="video-still"><img src="assets/posters/bigbang.jpg" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">0:45</span></span>
+            <span class="video-still"><img src="assets/posters/bigbang.jpg" width="800" height="310" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">0:45</span></span>
             <span class="video-name">BIGBANG《Biig》</span>
           </button></div>
           <div class="video-card"><button class="video-tile" type="button" data-video="seori" disabled data-youtube-id="ZAu7EraW5t4">
-            <span class="video-still"><img src="assets/posters/seori.jpg" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:01</span></span>
+            <span class="video-still"><img src="assets/posters/seori.jpg" width="800" height="303" loading="lazy" alt=""><span class="play-badge" aria-hidden="true">▶</span><span class="duration">1:01</span></span>
             <span class="video-name">Seori《My Gravity》</span>
           </button></div>
         </div>
