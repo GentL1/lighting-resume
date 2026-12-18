@@ -248,7 +248,7 @@ button { font: inherit; }
 .works .gallery-label { display: grid; place-items: center; font-size: 1rem; }
 .works .gallery-label span { display: none; }
 .works .photo-rotation-toggle::before { content: "Ⅱ"; font: bold 1rem Arial; }
-.works .photo-rotation-toggle[aria-label^="繼續"]::before { content: "▶"; }
+.works .photo-rotation-toggle[data-rotation-state="paused"]::before { content: "▶"; }
 .works .photo-rotation-toggle:is(:hover,:focus-visible),
 .works .project-image:is(:hover,:focus-visible) .gallery-label { color: var(--accent); }
 .project-info { padding-top: 1rem; }
@@ -496,4 +496,21 @@ body:has(.gallery[open]) { overflow: hidden; }
   display: inline-block;
   margin-top: .65rem;
   font-size: calc(.92rem * var(--type-scale));
+}
+
+html[lang="ko"] {
+  --body: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+}
+#language-switch:not([hidden]) { display: flex; gap: .2rem; }
+#language-switch button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding-inline: .45rem;
+  cursor: pointer;
+}
+#language-switch button[aria-pressed="true"] { color: var(--accent); text-decoration: underline; }
+@media (max-width: 46rem) {
+  .header-inner:has(#language-switch:not([hidden])) { flex-wrap: wrap; gap: .15rem .65rem; }
 }

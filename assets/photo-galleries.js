@@ -39,6 +39,8 @@ const albums = {
 // The single-file export supplies the additional gallery images inline.
 const embeddedPhotos = {};
 
+const galleryText = (text) => window.portfolioLanguage?.translate(text) ?? text;
+let activeAlbum;
 const gallery = document.querySelector("#gallery");
 const title = gallery.querySelector("#gallery-title");
 let photo = gallery.querySelector(".gallery-photo");
@@ -78,7 +80,7 @@ async function showPhoto(index) {
   if (!gallery.open) {
     removeFadingPhoto();
     photo.src = path;
-    photo.alt = description;
+    photo.alt = galleryText(description);
     markCurrent(next);
     return;
   }
@@ -86,7 +88,6 @@ async function showPhoto(index) {
 
   const incoming = new Image();
   incoming.className = "gallery-photo";
-  incoming.alt = description;
   incoming.src = path;
   try {
     await incoming.decode();
@@ -98,6 +99,7 @@ async function showPhoto(index) {
 
   removeFadingPhoto();
   const outgoing = photo;
+  incoming.alt = galleryText(description);
   outgoing.replaceWith(incoming);
   photo = incoming;
   markCurrent(next);
@@ -139,14 +141,15 @@ for (const link of document.querySelectorAll("[data-gallery]")) {
         event.altKey || typeof gallery.showModal !== "function") return;
 
     event.preventDefault();
-    title.textContent = albums[link.dataset.gallery].title;
+    activeAlbum = link.dataset.gallery;
+    title.textContent = galleryText(albums[activeAlbum].title);
     activePhotos = albumPhotos(link);
 
     const buttons = activePhotos.map(({ path, description }, position) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "gallery-thumb";
-      button.setAttribute("aria-label", `第 ${position + 1} 張，${description}`);
+      button.setAttribute("aria-label", thumbnailLabel(position, description));
 
       const image = document.createElement("img");
       image.src = path;
@@ -162,6 +165,21 @@ for (const link of document.querySelectorAll("[data-gallery]")) {
     gallery.showModal();
   });
 }
+
+function thumbnailLabel(position, description) {
+  return window.portfolioLanguage?.isKorean
+    ? `${position + 1}번째 사진: ${galleryText(description)}`
+    : `第 ${position + 1} 張，${description}`;
+}
+
+document.addEventListener("portfolio-language-change", () => {
+  if (!gallery.open) return;
+  title.textContent = galleryText(albums[activeAlbum].title);
+  photo.alt = galleryText(activePhotos[current].description);
+  for (const [index, thumb] of [...thumbnails.children].entries()) {
+    thumb.setAttribute("aria-label", thumbnailLabel(index, activePhotos[index].description));
+  }
+});
 
 gallery.querySelector(".gallery-prev").addEventListener("click", () => showPhoto(requested - 1));
 gallery.querySelector(".gallery-next").addEventListener("click", () => showPhoto(requested + 1));
@@ -191,6 +209,7 @@ gallery.addEventListener("click", (event) => {
       { path: image.dataset.nextSrc, description: image.dataset.nextAlt },
     ];
     let current = 0;
+    let currentDescription = image.alt;
     let showing = false;
     let paused = reducedMotion.matches;
     let timer;
@@ -234,17 +253,32 @@ gallery.addEventListener("click", (event) => {
           };
         }
         current = next;
-        image.alt = photos[current].description;
+        currentDescription = photos[current].description;
+        image.alt = galleryText(currentDescription);
         image.src = photos[current].path;
         if (link) link.dataset.galleryIndex = String(current);
         return;
       }
     }
 
+    function paintRotation() {
+      const action = paused ? "繼續" : "暫停";
+      const name = rotation.dataset.photoRotation;
+      button.dataset.rotationState = paused ? "paused" : "playing";
+      button.textContent = galleryText(action);
+      button.setAttribute("aria-label", window.portfolioLanguage?.isKorean
+        ? `${galleryText(name)} 슬라이드쇼 ${galleryText(action)}`
+        : `${action}${name}輪播`);
+    }
+
+    document.addEventListener("portfolio-language-change", () => {
+      image.alt = galleryText(currentDescription);
+      paintRotation();
+    });
+
     function syncRotation() {
       clearInterval(timer);
-      button.textContent = paused ? "繼續" : "暫停";
-      button.setAttribute("aria-label", `${button.textContent}${rotation.dataset.photoRotation}輪播`);
+      paintRotation();
       if (!showing || paused || document.hidden) return;
 
       preloaded ??= photos.map(({ path }) => {
